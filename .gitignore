@@ -1,0 +1,12 @@
+# Large Stata data — excluded (sample CSV is committed instead)
+*.dta
+*.csv
+!**/*sample*.csv
+
+# Stata cruft
+*.gph
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,223 @@
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\Frankky\Desktop\Final Term Report - Econometrics\Final Term Report - Econometrics - Logfile.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 3 Jan 2026, 17:23:41
+
+{com}. use "C:\Users\Frankky\Desktop\Final Term Report - Econometrics\LFS 2024-25.dta"
+
+. 
+. rename S7C43 Wage
+{res}
+{com}. 
+. rename S4C9 educ_level
+{res}
+{com}. 
+. rename S4C6 Age
+{res}
+{com}. 
+. rename S4C5 Gender
+{res}
+{com}. 
+. rename S4C7 Married
+{res}
+{com}. 
+. rename Region Region
+{res}{txt}  (all {it:newnames}=={it:oldnames})
+
+{com}. 
+. rename Province Province
+{res}{txt}  (all {it:newnames}=={it:oldnames})
+
+{com}. 
+. rename S4C11 Training
+{res}
+{com}. 
+. rename S5C24 Hours_worked
+{res}
+{com}. 
+. gen yrs_school = .
+{txt}(325,445 missing values generated)
+
+{com}. 
+. replace yrs_school = 0  if educ_level == 1
+{txt}(91,623 real changes made)
+
+{com}. 
+. replace yrs_school = 1  if educ_level == 2
+{txt}(16,971 real changes made)
+
+{com}. 
+. replace yrs_school = 2  if educ_level == 3
+{txt}(36,879 real changes made)
+
+{com}. 
+. replace yrs_school = 5  if educ_level == 4
+{txt}(41,344 real changes made)
+
+{com}. 
+. replace yrs_school = 8  if educ_level == 5
+{txt}(30,967 real changes made)
+
+{com}. 
+. replace yrs_school = 10 if educ_level == 6
+{txt}(28,675 real changes made)
+
+{com}. 
+. replace yrs_school = 12 if educ_level == 7
+{txt}(16,867 real changes made)
+
+{com}. 
+. replace yrs_school = 16 if inlist(educ_level, 8,10,11,13,14)
+{txt}(7,098 real changes made)
+
+{com}. 
+. replace yrs_school = 17 if educ_level == 9
+{txt}(457 real changes made)
+
+{com}. 
+. replace yrs_school = 14 if educ_level == 12
+{txt}(5,499 real changes made)
+
+{com}. 
+. replace yrs_school = 18 if educ_level == 15
+{txt}(343 real changes made)
+
+{com}. 
+. replace yrs_school = 21 if educ_level == 16
+{txt}(61 real changes made)
+
+{com}. 
+. gen Experience  = Age - yrs_school - 6
+{txt}(48,661 missing values generated)
+
+{com}. 
+. gen Experience2 = Experience^2
+{txt}(48,661 missing values generated)
+
+{com}. 
+. gen lnwage      = ln(Wage)
+{txt}(301,028 missing values generated)
+
+{com}. 
+. gen Education_Level = .
+{txt}(325,445 missing values generated)
+
+{com}. 
+. replace Education_Level = 1 if educ_level == 1
+{txt}(91,623 real changes made)
+
+{com}. 
+. replace Education_Level = 2 if inlist(educ_level, 2,3,4)
+{txt}(95,194 real changes made)
+
+{com}. 
+. replace Education_Level = 3 if inlist(educ_level, 5,6)
+{txt}(59,642 real changes made)
+
+{com}. 
+. replace Education_Level = 4 if educ_level == 7
+{txt}(16,867 real changes made)
+
+{com}. 
+. replace Education_Level = 5 if inlist(educ_level, 8,9,10,11,12,13)
+{txt}(9,014 real changes made)
+
+{com}. 
+. replace Education_Level = 6 if inlist(educ_level, 14,15,16)
+{txt}(4,444 real changes made)
+
+{com}. 
+. label define educ_lab 1 "No education" 2 "Primary–Matric" 3 "Intermediate"
+
+. 
+. label define educ_lab 4 "Diploma" 5 "Bachelor" 6 "Masters/PhD", add
+
+. 
+. label values Education_Level educ_lab
+
+. 
+. gen Marital_Status = .
+{txt}(325,445 missing values generated)
+
+{com}. 
+. replace Marital_Status = 1 if Married == 1
+{txt}(95,498 real changes made)
+
+{com}. 
+. replace Marital_Status = 2 if Married == 2
+{txt}(126,070 real changes made)
+
+{com}. 
+. replace Marital_Status = 3 if inlist(Married, 3,4)
+{txt}(9,217 real changes made)
+
+{com}. 
+. label define marital_lbl 1 "Single" 2 "Married" 3 "Other"
+
+. 
+. label values Marital_Status marital_lbl
+
+. 
+. drop if missing(lnwage, Education_Level, Experience, Experience2, Hours_worked, Gender, Marital_Status, Region, Province, Training)
+{txt}(301,028 observations deleted)
+
+{com}. 
+. regress lnwage i.Education_Level Experience Experience2 Hours_worked i.Gender i.Marital_Status i.Region i.Province i.Training
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}    24,417
+{txt}{hline 13}{c +}{hline 34}   F(18, 24398)    = {res}   417.34
+{txt}       Model {c |} {res} 1602.82913        18  89.0460628   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 5205.71497    24,398  .213366463   {txt}R-squared       ={res}    0.2354
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.2349
+{txt}       Total {c |} {res}  6808.5441    24,416  .278855836   {txt}Root MSE        =   {res} .46192
+
+{txt}{hline 25}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}                  lnwage{col 26}{c |}      Coef.{col 38}   Std. Err.{col 50}      t{col 58}   P>|t|{col 66}     [95% Con{col 79}f. Interval]
+{hline 25}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 9}Education_Level {c |}
+{space 9}Primary–Matric  {c |}{col 26}{res}{space 2} .0546896{col 38}{space 2} .0108026{col 49}{space 1}    5.06{col 58}{space 3}0.000{col 66}{space 4} .0335158{col 79}{space 3} .0758634
+{txt}{space 11}Intermediate  {c |}{col 26}{res}{space 2} .2501141{col 38}{space 2} .0095973{col 49}{space 1}   26.06{col 58}{space 3}0.000{col 66}{space 4} .2313028{col 79}{space 3} .2689253
+{txt}{space 16}Diploma  {c |}{col 26}{res}{space 2} .4657256{col 38}{space 2}  .011881{col 49}{space 1}   39.20{col 58}{space 3}0.000{col 66}{space 4} .4424381{col 79}{space 3}  .489013
+{txt}{space 15}Bachelor  {c |}{col 26}{res}{space 2} .6719067{col 38}{space 2} .0120454{col 49}{space 1}   55.78{col 58}{space 3}0.000{col 66}{space 4} .6482969{col 79}{space 3} .6955164
+{txt}{space 12}Masters/PhD  {c |}{col 26}{res}{space 2} .7645372{col 38}{space 2} .0136065{col 49}{space 1}   56.19{col 58}{space 3}0.000{col 66}{space 4} .7378676{col 79}{space 3} .7912069
+{txt}{space 24} {c |}
+{space 14}Experience {c |}{col 26}{res}{space 2} .0193038{col 38}{space 2} .0008984{col 49}{space 1}   21.49{col 58}{space 3}0.000{col 66}{space 4} .0175429{col 79}{space 3} .0210646
+{txt}{space 13}Experience2 {c |}{col 26}{res}{space 2}-.0002333{col 38}{space 2} .0000155{col 49}{space 1}  -15.10{col 58}{space 3}0.000{col 66}{space 4}-.0002636{col 79}{space 3} -.000203
+{txt}{space 12}Hours_worked {c |}{col 26}{res}{space 2}-.0017797{col 38}{space 2} .0002542{col 49}{space 1}   -7.00{col 58}{space 3}0.000{col 66}{space 4} -.002278{col 79}{space 3}-.0012815
+{txt}{space 24} {c |}
+{space 18}Gender {c |}
+{space 17}Female  {c |}{col 26}{res}{space 2}-.1014488{col 38}{space 2} .0089646{col 49}{space 1}  -11.32{col 58}{space 3}0.000{col 66}{space 4}-.1190199{col 79}{space 3}-.0838777
+{txt}{space 24} {c |}
+{space 10}Marital_Status {c |}
+{space 16}Married  {c |}{col 26}{res}{space 2} .0213544{col 38}{space 2} .0093291{col 49}{space 1}    2.29{col 58}{space 3}0.022{col 66}{space 4} .0030688{col 79}{space 3} .0396401
+{txt}{space 18}Other  {c |}{col 26}{res}{space 2}-.0419645{col 38}{space 2} .0233883{col 49}{space 1}   -1.79{col 58}{space 3}0.073{col 66}{space 4}-.0878069{col 79}{space 3} .0038779
+{txt}{space 24} {c |}
+{space 18}Region {c |}
+{space 18}Urban  {c |}{col 26}{res}{space 2}  .008734{col 38}{space 2} .0064001{col 49}{space 1}    1.36{col 58}{space 3}0.172{col 66}{space 4}-.0038105{col 79}{space 3} .0212786
+{txt}{space 24} {c |}
+{space 16}Province {c |}
+{space 17}Punjab  {c |}{col 26}{res}{space 2} .0008965{col 38}{space 2} .0086597{col 49}{space 1}    0.10{col 58}{space 3}0.918{col 66}{space 4}-.0160771{col 79}{space 3} .0178701
+{txt}{space 18}Sindh  {c |}{col 26}{res}{space 2} .0116596{col 38}{space 2}  .009605{col 49}{space 1}    1.21{col 58}{space 3}0.225{col 66}{space 4}-.0071668{col 79}{space 3}  .030486
+{txt}{space 12}Balochistan  {c |}{col 26}{res}{space 2}  .000594{col 38}{space 2} .0113829{col 49}{space 1}    0.05{col 58}{space 3}0.958{col 66}{space 4}-.0217173{col 79}{space 3} .0229052
+{txt}{space 24} {c |}
+{space 16}Training {c |}
+Yes received Before Job  {c |}{col 26}{res}{space 2}-.0600706{col 38}{space 2} .0183932{col 49}{space 1}   -3.27{col 58}{space 3}0.001{col 66}{space 4}-.0961223{col 79}{space 3}-.0240189
+{txt}{space 4}Currently Receiving  {c |}{col 26}{res}{space 2}-.0849994{col 38}{space 2} .0335099{col 49}{space 1}   -2.54{col 58}{space 3}0.011{col 66}{space 4}-.1506807{col 79}{space 3} -.019318
+{txt}{space 1}Not Received/Receiving  {c |}{col 26}{res}{space 2} .0002881{col 38}{space 2} .0171206{col 49}{space 1}    0.02{col 58}{space 3}0.987{col 66}{space 4}-.0332693{col 79}{space 3} .0338455
+{txt}{space 24} {c |}
+{space 19}_cons {c |}{col 26}{res}{space 2}  10.1626{col 38}{space 2} .0254854{col 49}{space 1}  398.76{col 58}{space 3}0.000{col 66}{space 4} 10.11265{col 79}{space 3} 10.21256
+{txt}{hline 25}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. keep lnwage Education_Level Experience Experience2 Hours_worked Gender Marital_Status Region Province Training
+
+. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\Frankky\Desktop\Final Term Report - Econometrics\Final Term Report - Econometrics - Logfile.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res} 3 Jan 2026, 17:23:58
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}
